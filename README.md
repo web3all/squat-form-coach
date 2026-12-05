@@ -19,5 +19,22 @@ The datasets, extracted frames, checkpoints, result files and the report and pos
 | MediaPipe pose model | https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/latest/pose_landmarker_heavy.task    |
 
 
+## Layout
+
+| Path                   | Contents |
+|------------------------|--- |
+| `src/squatform/`       | the package: shared definition, data, models, training and evaluation commands |
+| `src/squatform/synth/` | the parametric 3D squat model that generates synthetic training pairs |
+| `src/squatform/real/` | importers for EC3D  and REHAB24-6, the Penn Action qualitative run, shared detected-keypoint helpers (`build_real`), and the MediaPipe wrapper |
+| `src/squatform/feedback/` | Stage 3: annotation, training examples, LoRA SFT, DPO, evaluation, judge ratings |
+
+
+## Setup
+Python 3.11 or later, managed with [uv](https://docs.astral.sh/uv/): `uv sync` resolves the dependencies in `pyproject.toml` from your configured index.
+
+```bash
+uv sync
+```
+
 ## Running
 Every command is `uv run python -m squatform.<module>...` from the repository root;
