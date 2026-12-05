@@ -1,0 +1,26 @@
+[project]
+
+name = "squatform"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "mediapipe>=1.1.1",
+    "transformers>=5.0",
+    "peft>=0.17",
+    "accelerate>=1.0",
+    "pillow>=10",
+    "gradio>=5",
+    "matplotlib>=3.11",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[too.hatch.build.targets.wheel]
+packages = ["src/squatform"]
